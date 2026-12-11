@@ -58,7 +58,7 @@ if (introPanel && !hasEnteredSite && !motionPreference.matches) {
     introPanel.classList.add('is-tearing');
     if (skip) introPanel.classList.add('is-skipping');
     clearTimeout(tearTimer);
-    tearTimer = window.setTimeout(finishIntro, 1000);
+    tearTimer = window.setTimeout(finishIntro, 950);
   };
 
   introPanel.querySelector('.intro-paper--top').addEventListener('animationend', (event) => {
@@ -74,7 +74,7 @@ if (introPanel && !hasEnteredSite && !motionPreference.matches) {
 
   introPanel.hidden = false;
   introPanel.classList.add('is-active');
-  tearTimer = window.setTimeout(() => beginTear(), 1100);
+  tearTimer = window.setTimeout(() => beginTear(), 1350);
 } else {
   if (introPanel) introPanel.hidden = true;
   startHomepageMotion();

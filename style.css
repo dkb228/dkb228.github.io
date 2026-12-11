@@ -285,15 +285,15 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
   letter-spacing: -.04em;
 }
 .intro-letter { opacity: 0; }
-.intro-panel.is-active .intro-letter--d { animation: intro-character .1s steps(1, end) .16s both; }
-.intro-panel.is-active .intro-letter--k { animation: intro-character .1s steps(1, end) .47s both; }
+.intro-panel.is-active .intro-letter--d { animation: intro-character .1s steps(1, end) .2s both; }
+.intro-panel.is-active .intro-letter--k { animation: intro-character .1s steps(1, end) .55s both; }
 .intro-cursor {
   display: inline-block;
   width: .045em;
   height: .74em;
   margin-left: .1em;
   background: var(--accent);
-  animation: intro-cursor-blink 1.05s steps(1, end) both;
+  animation: intro-cursor-blink 1.35s steps(1, end) both;
 }
 .intro-skip {
   position: absolute;
@@ -309,10 +309,10 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 }
 .intro-skip:hover { background: var(--accent); text-decoration: underline; }
 .intro-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.intro-panel.is-active:not(.is-tearing) .intro-paper { animation: intro-paper-tension .41s cubic-bezier(.15, .8, .2, 1) .69s both; }
+.intro-panel.is-active:not(.is-tearing) .intro-paper { animation: intro-paper-tension .41s cubic-bezier(.15, .8, .2, 1) .65s both; }
 .intro-panel.is-tearing { background: transparent; pointer-events: none; }
-.intro-panel.is-tearing .intro-paper--top { animation: intro-paper-top-exit .8s cubic-bezier(.68, 0, .32, 1) both; }
-.intro-panel.is-tearing .intro-paper--bottom { animation: intro-paper-bottom-exit .68s .12s cubic-bezier(.68, 0, .32, 1) both; }
+.intro-panel.is-tearing .intro-paper--top { animation: intro-paper-top-exit .9s cubic-bezier(.68, 0, .32, 1) both; }
+.intro-panel.is-tearing .intro-paper--bottom { animation: intro-paper-bottom-exit .78s .12s cubic-bezier(.68, 0, .32, 1) both; }
 .intro-panel.is-tearing .intro-wordmark, .intro-panel.is-tearing .intro-skip { opacity: 0; transition: opacity .12s ease; }
 .intro-panel.is-tearing.is-skipping .intro-paper { animation-duration: .35s; animation-delay: 0s; }
 
