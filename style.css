@@ -157,6 +157,48 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height
   font-weight: 600;
 }
 .poster-card figcaption a { font-size: .82em; }
+.trader-hero {
+  position: relative;
+  height: clamp(24rem, 58vw, 46rem);
+  overflow: hidden;
+  background: var(--surface);
+}
+.trader-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.trader-hero figcaption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  max-width: min(28rem, calc(100% - 2 * var(--gutter)));
+  padding: .65rem .85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .78rem;
+}
+.trader-hero figcaption span { display: block; color: var(--hot-accent); font-weight: 600; }
+.trader-page-intro h1 { max-width: 20ch; font-size: clamp(3rem, 6.6vw, 6.5rem); }
+.trader-project-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+  border-block: 1px solid var(--divider);
+}
+.trader-project-meta > div { padding: .9rem clamp(.75rem, 2vw, 1.5rem); }
+.trader-project-meta > div:first-child { padding-left: 0; }
+.trader-project-meta > div + div { border-left: 1px solid var(--divider); }
+.trader-project-meta dt { color: var(--accent); font: 600 .72rem/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.trader-project-meta dd { margin-top: .25rem; font-size: .92rem; line-height: 1.45; }
+.trader-stats, .trader-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2.5vw, 2rem); }
+.trader-stats { margin: 0; }
+.trader-stats > div, .trader-pillars > li { border-top: 1px solid var(--divider); padding-top: .8rem; }
+.trader-stats dt { color: var(--muted); font-size: .82rem; }
+.trader-stats dd { margin-top: .3rem; color: var(--accent); font: 400 clamp(2rem, 4vw, 3.5rem)/1 var(--serif); }
+.trader-pillars { padding: 0; list-style: none; }
+.trader-pillars h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.trader-pillars p { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+.trader-deck-grid .zoom-link { aspect-ratio: 16 / 9; background: var(--surface); }
+.trader-deck-grid .zoom-link img { width: 100%; height: 100%; object-fit: cover; }
+.trader-deck-grid .poster-card figcaption { display: block; }
+.trader-deck-grid .poster-card figcaption span { display: block; color: var(--muted); font-size: .82rem; font-weight: 400; }
 .about-intro-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .8fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
 .bio { max-width: 60ch; }
 .bio p + p { margin-top: 1.2rem; }
@@ -234,6 +276,12 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 @media (max-width: 690px) {
   .experience dl > div { grid-template-columns: 1fr; }
   .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trader-project-meta { grid-template-columns: 1fr; }
+  .trader-project-meta > div, .trader-project-meta > div:first-child { padding: .7rem 0; }
+  .trader-project-meta > div + div { border-top: 1px solid var(--divider); border-left: 0; }
+  .trader-stats, .trader-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trader-hero { height: min(72vh, 38rem); }
+  .trader-hero img { object-position: center 46%; }
   .about-intro-layout { grid-template-columns: 1fr; }
   .about-graphic { width: min(100%, 380px); justify-self: start; }
   .red-hat-recommendations { grid-template-columns: 1fr; }
@@ -381,21 +429,27 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 .entrance-layout {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   padding-block: clamp(2rem, 5vw, 4.5rem);
 }
 .entrance-content { position: relative; z-index: 1; }
-.entrance h1 {
-  font-style: italic;
-  font-size: clamp(5rem, 15vw, 13rem);
-  letter-spacing: -.045em;
-  line-height: .78;
+.entrance-name { position: relative; width: min(100%, 560px); }
+.entrance-name-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.entrance h1 > span { display: block; width: fit-content; }
+.entrance-name-visual { display: block; width: 100%; height: auto; }
+.entrance-letter { fill: url(#name-face); }
+.entrance-name-render { position: absolute; inset: 0; width: 100%; height: 100%; }
+.entrance-name.has-3d-name .entrance-name-visual { visibility: hidden; }
 .entrance-intro {
   max-width: 40ch;
-  margin-top: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 20px;
   color: var(--ink);
   font-weight: 500;
   line-height: 1.45;
@@ -494,8 +548,7 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 @media (prefers-reduced-motion: no-preference) {
   html:has(body.home.intro-complete) { scroll-behavior: smooth; }
   body.home:is(.intro-revealing, .intro-complete) .entrance-art { animation: entrance-art .9s ease-out both; }
-  body.home:is(.intro-revealing, .intro-complete) .entrance h1 > span { animation: entrance-type .8s cubic-bezier(.2,.72,.2,1) both; }
-  body.home:is(.intro-revealing, .intro-complete) .entrance h1 > span + span { animation-delay: .12s; }
+  body.home:is(.intro-revealing, .intro-complete) .entrance-name { animation: entrance-type .8s cubic-bezier(.2,.72,.2,1) both; }
 }
 @keyframes intro-character { to { opacity: 1; transform: translateY(0); } }
 @keyframes intro-cursor-blink {
@@ -591,7 +644,7 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 @media (max-width: 760px) {
   :root { --section-gap: 48px; }
   .entrance-layout { grid-template-columns: 1fr; }
-  .entrance h1 { font-size: clamp(5rem, 22vw, 9rem); }
+  .entrance-intro { margin-top: 12px; }
   .entrance-art { width: min(94%, 560px); justify-self: end; margin-top: -.35rem; }
   .supporting-work, .interview-layout { grid-template-columns: 1fr; }
   .selected-slides-page .selected-slides-grid { grid-template-columns: 1fr; }
