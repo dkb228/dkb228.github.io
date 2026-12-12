@@ -4,8 +4,8 @@
 
   const canvas = title.querySelector('canvas');
   const outline = title.querySelector('svg');
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-  if (!gl) return;
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl?.getContextAttributes()?.alpha) return;
 
   const { x: viewX, y: viewY, width, height } = outline.viewBox.baseVal;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -221,7 +221,9 @@
           opacity += texture2D(mask, uv + offset * pixel).a * exp(-dot(offset, offset) / 3.);
         }
       }
-      gl_FragColor = vec4(.16, .075, .045, opacity * .18 / 8.58);
+      // The WebGL canvas uses premultiplied alpha for browser compositing.
+      float alpha = opacity * .18 / 8.58;
+      gl_FragColor = vec4(vec3(.16, .075, .045) * alpha, alpha);
     }
   `);
 
@@ -292,10 +294,15 @@
 
   function resize() {
     const scale = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(title.clientWidth * scale));
-    canvas.height = Math.max(1, Math.round(title.clientHeight * scale));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const bounds = title.getBoundingClientRect();
+    const width = Math.max(1, Math.round(bounds.width * scale));
+    const height = Math.max(1, Math.round(bounds.height * scale));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    }
     draw();
   }
 
@@ -383,8 +390,9 @@
     title.classList.remove('has-3d-name');
     canvas.hidden = true;
   });
+  canvas.hidden = false;
   resize();
   new ResizeObserver(resize).observe(title);
+  window.addEventListener('resize', resize, { passive: true });
   title.classList.add('has-3d-name');
-  canvas.hidden = false;
 })();

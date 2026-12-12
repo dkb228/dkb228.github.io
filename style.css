@@ -445,7 +445,13 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 }
 .entrance-name-visual { display: block; width: 100%; height: auto; }
 .entrance-letter { fill: url(#name-face); }
-.entrance-name-render { position: absolute; inset: 0; width: 100%; height: 100%; }
+.entrance-name-render {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
 .entrance-name.has-3d-name .entrance-name-visual { visibility: hidden; }
 .entrance-intro {
   max-width: 40ch;
@@ -644,8 +650,9 @@ figcaption { color: var(--muted); font-size: .84rem; margin-top: .55rem; }
 @media (max-width: 760px) {
   :root { --section-gap: 48px; }
   .entrance-layout { grid-template-columns: 1fr; }
-  .entrance-intro { margin-top: 12px; }
-  .entrance-art { width: min(94%, 560px); justify-self: end; margin-top: -.35rem; }
+  .entrance-layout.wrap { width: calc(100% - 40px); }
+  .entrance-intro { margin-top: 12px; font-size: clamp(17px, 4.2vw, 18px); line-height: 1.5; }
+  .entrance-art { width: min(94%, 560px); justify-self: end; margin-top: 2.5rem; }
   .supporting-work, .interview-layout { grid-template-columns: 1fr; }
   .selected-slides-page .selected-slides-grid { grid-template-columns: 1fr; }
   .interview-band::before { bottom: auto; height: 65%; }
